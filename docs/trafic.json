@@ -1,1 +1,19 @@
-{"active":false,"updated":null,"level":"ok","title":"Infos trafic : pas encore vérifiées","items":[]}
+{
+ "active": true,
+ "final": false,
+ "updated": "2026-12-07T12:11:15.800Z",
+ "level": "ok",
+ "title": "Rien à signaler",
+ "items": [
+  {
+   "src": "Tram A",
+   "level": "none",
+   "text": "pas vérifié (clé CTS manquante). Voir cts-strasbourg.eu."
+  },
+  {
+   "src": "Météo (Bas-Rhin)",
+   "level": "ok",
+   "text": "pas de vigilance."
+  }
+ ]
+}
