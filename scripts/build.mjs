@@ -77,6 +77,7 @@ button:disabled{opacity:.6}
 </head>
 <body>
 <form class="c" id="f" autocomplete="off">
+  <button type="button" id="lg" style="width:auto;min-height:44px;margin:0 0 14px;padding:0 14px;background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;font:600 15px system-ui,sans-serif;border-radius:999px">English</button>
   <div class="k">Week-end au marché de Noël</div>
   <h1>Strasbourg</h1>
   <p>Ce site est réservé au groupe. Tape le code qu'on t'a donné.</p>
@@ -108,9 +109,12 @@ button:disabled{opacity:.6}
  if(!fromLink&&h&&!TABS.test(h)){fromLink=decodeURIComponent(h);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
  for(const c of [fromLink,st.get('sxb-code')]){if(c){try{await open(c);return}catch(e){}}}
  const f=document.getElementById('f'),b=document.getElementById('b'),e=document.getElementById('e');
+ const EN=st.get('sxb-lang')==='en',$q=s=>document.querySelector(s);
+ if(EN){document.documentElement.lang='en';$q('.k').textContent='Christmas market weekend';$q('p').textContent='This site is just for the group. Type the code you were given.';$q('label').textContent='Group code';b.textContent='Enter'}
+ $q('#lg').textContent=EN?'Français':'English';$q('#lg').onclick=()=>{st.set('sxb-lang',EN?'fr':'en');location.reload()};
  if(!(window.crypto&&crypto.subtle)){e.textContent='Ce navigateur est trop ancien. Essaie avec Chrome ou Safari à jour.';b.disabled=true;return}
- f.onsubmit=async ev=>{ev.preventDefault();b.disabled=true;e.textContent='';b.textContent='Ouverture…';
-  try{await open(document.getElementById('code').value)}catch(x){e.textContent='Ce code ne marche pas. Vérifie et réessaie.';b.disabled=false;b.textContent='Entrer'}};
+ f.onsubmit=async ev=>{ev.preventDefault();b.disabled=true;e.textContent='';b.textContent=EN?'Opening…':'Ouverture…';
+  try{await open(document.getElementById('code').value)}catch(x){e.textContent=EN?'This code doesn’t work. Check it and try again.':'Ce code ne marche pas. Vérifie et réessaie.';b.disabled=false;b.textContent=EN?'Enter':'Entrer'}};
  document.getElementById('code').focus();
 })();
 </script>
