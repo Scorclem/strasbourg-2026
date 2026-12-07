@@ -102,7 +102,10 @@ button:disabled{opacity:.6}
  // Lien avec le code inclus : …/#k=noel2026 (ou #k=noel2026&samedi)
  let h=location.hash.slice(1),fromLink=null;
  const m=h.match(/(?:^|&)k=([^&]*)/);
- if(m){fromLink=decodeURIComponent(m[1]);h=h.replace(m[0],'').replace(/^&/,'');history.replaceState(null,'',location.pathname+location.search+(h?'#'+h:''));}
+ if(m){fromLink=decodeURIComponent(m[1]);h=h.replace(m[0],'').replace(/^&/,'');try{history.replaceState(null,'',location.pathname+location.search+(h?'#'+h:''))}catch(e){}}
+ // Dans un artefact claude.ai, seule une ancre simple passe : …#noel2026
+ const TABS=/^(ven|sam|dim|info|infos|chat|vendredi|samedi|dimanche)$/i;
+ if(!fromLink&&h&&!TABS.test(h)){fromLink=decodeURIComponent(h);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
  for(const c of [fromLink,st.get('sxb-code')]){if(c){try{await open(c);return}catch(e){}}}
  const f=document.getElementById('f'),b=document.getElementById('b'),e=document.getElementById('e');
  if(!(window.crypto&&crypto.subtle)){e.textContent='Ce navigateur est trop ancien. Essaie avec Chrome ou Safari à jour.';b.disabled=true;return}
