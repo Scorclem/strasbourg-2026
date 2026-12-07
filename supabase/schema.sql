@@ -18,6 +18,6 @@ create policy "ecrire" on public.messages for insert to anon with check (true);
 -- Pas de policy update/delete : personne ne peut modifier ou effacer un message depuis le site.
 
 -- Temps réel
-do $$ begin
-  alter publication supabase_realtime add table public.messages;
-exception when duplicate_object then null; end $$;
+
+alter publication supabase_realtime add table public.messages;
+
