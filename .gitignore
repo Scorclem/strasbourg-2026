@@ -1,0 +1,4 @@
+# Contient l'adresse du logement en clair : jamais dans le dépôt (public).
+src/
+node_modules/
+.env

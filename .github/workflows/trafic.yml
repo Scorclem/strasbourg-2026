@@ -1,0 +1,46 @@
+name: Infos trafic
+
+on:
+  schedule:
+    # Toutes les heures (UTC) du 11 au 13 décembre. Le script ne fait rien
+    # avant vendredi 7h ni après dimanche 15h (heure de Paris).
+    - cron: '7 5-23 11-13 12 *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Lancer même hors du week-end (test)'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trafic
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Vérifier le trafic
+        env:
+          CTS_TOKEN: ${{ secrets.CTS_TOKEN }}
+          SNCF_TOKEN: ${{ secrets.SNCF_TOKEN }}
+          PRIM_KEY: ${{ secrets.PRIM_KEY }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force && '1' || '0' }}
+        run: node scripts/trafic.mjs
+      - name: Publier
+        run: |
+          git config user.name "infos-trafic"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs/trafic.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Infos trafic $(TZ=Europe/Paris date +'%a %Hh%M')"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done
+          exit 1
