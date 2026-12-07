@@ -21,3 +21,6 @@ create policy "ecrire" on public.messages for insert to anon with check (true);
 
 alter publication supabase_realtime add table public.messages;
 
+
+-- Les nouveaux projets Supabase ne donnent aucun droit par défaut au rôle anon.
+grant select, insert on public.messages to anon;
