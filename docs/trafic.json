@@ -1,9 +1,9 @@
 {
  "active": true,
  "final": false,
- "updated": "2026-12-11T21:53:34.914Z",
- "level": "ok",
- "title": "Rien à signaler",
+ "updated": "2026-12-12T11:50:22.421Z",
+ "level": "warn",
+ "title": "Infos trafic : sources indisponibles, vérifiez vous-mêmes",
  "items": [
   {
    "src": "Tram A",
@@ -16,9 +16,9 @@
    "text": "pas vérifié (clé SNCF manquante). Voir l'appli Ouigo."
   },
   {
-   "src": "Météo (Bas-Rhin)",
-   "level": "ok",
-   "text": "pas de vigilance."
+   "src": "Météo",
+   "level": "none",
+   "text": "pas vérifié (source indisponible)."
   }
  ]
 }
