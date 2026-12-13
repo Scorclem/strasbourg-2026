@@ -1,6 +1,6 @@
 {
- "active": true,
- "final": false,
+ "active": false,
+ "final": true,
  "updated": "2026-12-13T04:19:18.799Z",
  "level": "warn",
  "title": "Infos trafic : sources indisponibles, vérifiez vous-mêmes",
